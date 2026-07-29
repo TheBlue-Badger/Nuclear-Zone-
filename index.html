@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Character encoding and responsive viewport -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Page title and SEO meta tags -->
+  <title>Nuclear-Zone — Maths, Physics &amp; Chemistry tutor, Grades 9 to 12</title>
+  <meta name="description"
+    content="Affordable one-on-one online tutoring in Mathematics, Physics and Chemistry for Grades 9 to 12 in South Africa. First 30 minutes free.">
+
+  <!-- Browser theme colour and favicon -->
+  <meta name="theme-color" content="#16233B">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23FBFBF7'/%3E%3Cpath d='M6 17.5 L13 24.5 L26 7' fill='none' stroke='%23D0342C' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Archivo (headings), Source Sans 3 (body), IBM Plex Mono (code or labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ===== Design tokens: colours, fonts, spacing ===== */
+    :root {
+      --paper: #FBFBF7;
+      --grid: #C9D8E4;
+      --ink: #16233B;
+      --slate: #5A6A7D;
+      --marker: #D0342C;
+      --highlight: #F7D34E;
+      --line: #DDE3E8;
+      --white: #FFFFFF;
+
+      --display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+      --body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+
+      --pad: clamp(1.25rem, 4vw, 3.5rem);
+      --maxw: 1120px;
+    }
+
+    /* ===== Global reset ===== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* ===== Body with notebook grid background ===== */
+    body {
+      margin: 0;
+      font-family: var(--body);
+      font-size: clamp(1rem, 0.97rem + 0.2vw, 1.09rem);
+      line-height: 1.62;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+        linear-gradient(rgba(201, 216, 228, .45) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201, 216, 228, .45) 1px, transparent 1px);
+      background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    }
+
+    /* ===== Content wrapper ===== */
+    .wrap {
+      width: 100%;
+      max-width: var(--maxw);
+      margin-inline: auto;
+      padding-inline: var(--pad);
+    }
+
+    /* ===== Typography ===== */
+    h1,
+    h2,
+    h3 {
+      font-family: var(--display);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -.02em;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 1.4rem + 4.2vw, 4.2rem);
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 1.2rem + 2.1vw, 2.7rem);
+    }
+
+    h3 {
+      font-size: 1.16rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: .76rem;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin: 0 0 1.1rem;
+    }
+
+    .lead {
+      font-size: clamp(1.05rem, 1rem + .45vw, 1.24rem);
+      color: var(--slate);
+      max-width: 52ch;
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: .9rem 1.55rem;
+      min-height: 48px;
+      border: 2px solid var(--ink);
+      border-radius: 2px;
+      background: var(--ink);
+      color: var(--paper);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+      box-shadow: 4px 4px 0 rgba(22, 35, 59, .16);
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 rgba(22, 35, 59, .22);
+    }
+
+    .btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 rgba(22, 35, 59, .2);
+    }
+
+    .btn--marker {
+      background: var(--marker);
+      border-color: var(--marker);
+      box-shadow: 4px 4px 0 rgba(208, 52, 44, .22);
+    }
+
+    .btn--marker:hover {
+      box-shadow: 6px 6px 0 rgba(208, 52, 44, .28);
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--ink);
+      box-shadow: 4px 4px 0 rgba(22, 35, 59, .10);
+    }
+
+    .btn--ghost:hover {
+      background: var(--white);
+    }
+
+    /* ===== Focus ring for accessibility ===== */
+    :focus-visible {
+      outline: 3px solid var(--marker);
+      outline-offset: 3px;
+    }
+
+    /* ===== Sticky header / navigation bar ===== */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 251, 247, .93);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .masthead__in {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-height: 66px;
+    }
+
+    .brand {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.06rem;
+      letter-spacing: -.02em;
+      text-decoration: none;
+    }
+
+    .brand small {
+      display: block;
+      font-family: var(--mono);
+      font-weight: 400;
+      font-size: .68rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    .masthead__spacer {
+      flex: 1;
+    }
+
+    .masthead .btn {
+      padding: .55rem 1.1rem;
+      min-height: 42px;
+      font-size: .92rem;
+      box-shadow: 3px 3px 0 rgba(208, 52, 44, .22);
+    }
+
+    .masthead__wa {
+      font-family: var(--mono);
+      font-size: .9rem;
+      text-decoration: none;
+      color: var(--slate);
+    }
+
+    @media (max-width:640px) {
+      .masthead__wa {
+        display: none;
+      }
+    }
+
+    /* ===== Section layout (shared padding for all major sections) ===== */
+    .section {
+      padding-block: clamp(3.5rem, 7vw, 6.5rem);
+    }
+
+    .section--tight {
+      padding-top: 0;
+    }
+
+    .section__head {
+      max-width: 60ch;
+      margin-bottom: 2.5rem;
+    }
+
+    .section__head p {
+      color: var(--slate);
+      margin-top: .85rem;
+      margin-bottom: 0;
+    }
+
+    /* ===== Hero section (main landing area with headline and CTA) ===== */
+    .hero {
+      padding-block: clamp(3rem, 6vw, 5.5rem) clamp(3rem, 6vw, 5rem);
+    }
+
+    .hero__grid {
+      display: grid;
+      gap: clamp(2.25rem, 4vw, 3.5rem);
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    @media (min-width:900px) {
+      .hero__grid {
+        grid-template-columns: 1.08fr .92fr;
+      }
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      white-space: nowrap;
+      padding-inline: .06em;
+      background-image: linear-gradient(transparent 58%, var(--highlight) 58%, var(--highlight) 94%, transparent 94%);
+    }
+
+    .hero .lead {
+      margin-top: 1.4rem;
+    }
+
+    .hero__cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .85rem;
+      margin-top: 1.9rem;
+    }
+
+    .hero__note {
+      font-family: var(--mono);
+      font-size: .8rem;
+      color: var(--slate);
+      margin-top: 1.1rem;
+      margin-bottom: 0;
+    }
+
+    /* ===== Worked-solution example card (animated step-by-step demo) ===== */
+    .solution {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--marker);
+      border-radius: 2px;
+      box-shadow: 10px 10px 0 rgba(22, 35, 59, .07);
+      padding: 1.6rem 1.5rem 1.4rem;
+    }
+
+    .solution__tab {
+      font-family: var(--mono);
+      font-size: .7rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--slate);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: .9rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .solution__q {
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .solution ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: step;
+    }
+
+    .solution li {
+      font-family: var(--mono);
+      font-size: .93rem;
+      line-height: 1.55;
+      padding: .42rem 0 .42rem 2.1rem;
+      position: relative;
+      opacity: 0;
+      transform: translateY(6px);
+      animation: writeIn .5s ease forwards;
+    }
+
+    .solution li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: .5rem;
+      font-size: .7rem;
+      color: var(--slate);
+      width: 1.3rem;
+      text-align: right;
+    }
+
+    .solution li:nth-child(1) {
+      animation-delay: .15s;
+    }
+
+    .solution li:nth-child(2) {
+      animation-delay: .45s;
+    }
+
+    .solution li:nth-child(3) {
+      animation-delay: .75s;
+    }
+
+    .solution li:nth-child(4) {
+      animation-delay: 1.05s;
+    }
+
+    .solution li:nth-child(5) {
+      animation-delay: 1.35s;
+    }
+
+    .solution li:nth-child(6) {
+      animation-delay: 1.65s;
+    }
+
+    @keyframes writeIn {
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .solution__answer {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      margin-top: 1.15rem;
+      padding-top: 1.05rem;
+      border-top: 1px dashed var(--line);
+      font-family: var(--mono);
+      font-weight: 600;
+      color: var(--marker);
+      opacity: 0;
+      animation: writeIn .5s ease 1.95s forwards;
+    }
+
+    .solution__answer svg {
+      flex: none;
+    }
+
+    .solution__answer path {
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      animation: draw .6s ease 2.2s forwards;
+    }
+
+    @keyframes draw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* ===== Facts strip (key stats/credentials bar) ===== */
+    .facts {
+      border-block: 1px solid var(--line);
+      background: rgba(255, 255, 255, .7);
+    }
+
+    .facts ul {
+      list-style: none;
+      margin: 0 auto;
+      padding: 0 var(--pad);
+      max-width: var(--maxw);
+      display: grid;
+      gap: 0;
+      grid-template-columns: 1fr;
+    }
+
+    .facts li {
+      padding-block: 1.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .facts li:last-child {
+      border-bottom: 0;
+    }
+
+    .facts b {
+      display: block;
+      font-family: var(--mono);
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -.02em;
+    }
+
+    .facts span {
+      font-size: .94rem;
+      color: var(--slate);
+    }
+
+    @media (min-width:760px) {
+      .facts ul {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .facts li {
+        border-bottom: 0;
+        border-right: 1px solid var(--line);
+        padding-inline: 1.8rem;
+      }
+
+      .facts li:first-child {
+        padding-left: 0;
+      }
+
+      .facts li:last-child {
+        border-right: 0;
+        padding-right: 0;
+      }
+    }
+
+    /* ===== Cards grid (used for subjects and pricing) ===== */
+    .cards {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width:720px) {
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width:1000px) {
+      .cards--3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 1.6rem 1.5rem;
+      box-shadow: 6px 6px 0 rgba(22, 35, 59, .05);
+    }
+
+    .card__code {
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--marker);
+      display: block;
+      margin-bottom: .6rem;
+    }
+
+    .card h3 {
+      margin-bottom: .7rem;
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: var(--slate);
+      font-size: .96rem;
+    }
+
+    .card li {
+      margin-bottom: .3rem;
+    }
+
+    /* ===== Steps (numbered process walkthrough) ===== */
+    .steps {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: 1fr;
+      counter-reset: s;
+    }
+
+    @media (min-width:860px) {
+      .steps {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .step {
+      padding-top: 1.25rem;
+      border-top: 3px solid var(--ink);
+    }
+
+    .step::before {
+      counter-increment: s;
+      content: "Step " counter(s);
+      display: block;
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: .7rem;
+    }
+
+    .step h3 {
+      margin-bottom: .5rem;
+    }
+
+    .step p {
+      color: var(--slate);
+      font-size: .97rem;
+      margin: 0;
+    }
+
+    /* ===== Pricing / rates cards ===== */
+    .rate {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rate__flag {
+      font-family: var(--mono);
+      font-size: .68rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--marker);
+      display: block;
+      margin-bottom: .3rem;
+    }
+
+    .rate__price {
+      font-family: var(--mono);
+      font-size: 2.1rem;
+      font-weight: 600;
+      letter-spacing: -.03em;
+      line-height: 1.1;
+    }
+
+    .rate__unit {
+      font-family: var(--mono);
+      font-size: .8rem;
+      color: var(--slate);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .rate--flag {
+      border-color: var(--marker);
+      box-shadow: 6px 6px 0 rgba(208, 52, 44, .14);
+    }
+
+    .rates__note {
+      font-family: var(--mono);
+      font-size: .85rem;
+      color: var(--slate);
+      margin-top: 1.5rem;
+      margin-bottom: 0;
+      max-width: 70ch;
+    }
+
+    /* ===== About Me / Meet the Tutor section ===== */
+    .about {
+      background: rgba(255, 255, 255, .7);
+      border-block: 1px solid var(--line);
+    }
+
+    .about__inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about__text p {
+      color: var(--slate);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .about__text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about__highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem;
+      margin-top: 1.5rem;
+    }
+
+    .about__tag {
+      font-family: var(--mono);
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .5rem 1rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      background: var(--white);
+    }
+
+    /* ===== Student Gallery (scrollable image grid) ===== */
+    .gallery__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    @media (min-width:640px) {
+      .gallery__grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      }
+    }
+
+    .gallery__img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      box-shadow: 4px 4px 0 rgba(22, 35, 59, .07);
+      transition: transform .2s ease, box-shadow .2s ease;
+      cursor: pointer;
+    }
+
+    .gallery__img:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 rgba(22, 35, 59, .12);
+    }
+
+    .gallery__show-more {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+
+    /* Lightbox overlay for viewing images full-size */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(22, 35, 59, .88);
+      backdrop-filter: blur(6px);
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .lightbox.is-on {
+      display: grid;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, .4);
+    }
+
+    .lightbox__close {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.5rem;
+      font-family: var(--display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--paper);
+      background: none;
+      border: none;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* ===== Student Reviews section ===== */
+    .reviews__list {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: 1fr;
+      margin-bottom: 2.5rem;
+    }
+
+    @media (min-width:720px) {
+      .reviews__list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width:1000px) {
+      .reviews__list {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .review-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--highlight);
+      border-radius: 2px;
+      padding: 1.4rem 1.3rem;
+      box-shadow: 6px 6px 0 rgba(22, 35, 59, .05);
+    }
+
+    .review-card__stars {
+      color: var(--highlight);
+      font-size: 1.1rem;
+      letter-spacing: .08em;
+      margin-bottom: .5rem;
+    }
+
+    .review-card__text {
+      font-size: .95rem;
+      color: var(--ink);
+      font-style: italic;
+      line-height: 1.55;
+      margin-bottom: .8rem;
+    }
+
+    .review-card__author {
+      font-family: var(--mono);
+      font-size: .78rem;
+      font-weight: 500;
+      color: var(--slate);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .review-form {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: clamp(1.4rem, 3vw, 2rem);
+      box-shadow: 6px 6px 0 rgba(22, 35, 59, .05);
+      max-width: 600px;
+    }
+
+    .review-form h3 {
+      margin-bottom: 1.2rem;
+    }
+
+    .review-form .field {
+      margin-bottom: 1.2rem;
+    }
+
+    .review-form label {
+      display: block;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: .92rem;
+      margin-bottom: .4rem;
+    }
+
+    .review-form input[type=text],
+    .review-form textarea {
+      width: 100%;
+      font-family: var(--body);
+      font-size: 1rem;
+      color: var(--ink);
+      padding: .65rem .8rem;
+      min-height: 44px;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+    }
+
+    .review-form textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    /* Star rating input */
+    .star-input {
+      display: flex;
+      gap: .3rem;
+      margin-bottom: .2rem;
+    }
+
+    .star-input input {
+      display: none;
+    }
+
+    .star-input label {
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: var(--line);
+      transition: color .15s ease;
+      margin-bottom: 0;
+    }
+
+    .star-input label:hover,
+    .star-input label:hover~label {
+      color: var(--highlight);
+    }
+
+    .star-input input:checked~label {
+      color: var(--line);
+    }
+
+    .star-input input:checked+label,
+    .star-input label.active {
+      color: var(--highlight);
+    }
+
+    .reviews__empty {
+      font-family: var(--mono);
+      font-size: .9rem;
+      color: var(--slate);
+      padding: 2rem;
+      text-align: center;
+      border: 1px dashed var(--line);
+      border-radius: 2px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ===== FAQ accordion ===== */
+    .faq-list {
+      max-width: 760px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-item:first-child {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-align: left;
+      line-height: 1.3;
+    }
+
+    .faq-q:hover {
+      color: var(--marker);
+    }
+
+    .faq-q__icon {
+      flex: none;
+      font-family: var(--mono);
+      font-size: 1.2rem;
+      font-weight: 400;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      transition: transform .2s ease, background-color .2s ease;
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .3s ease, padding .3s ease;
+    }
+
+    .faq-a__inner {
+      padding-bottom: 1.3rem;
+      color: var(--slate);
+      font-size: .97rem;
+      line-height: 1.6;
+    }
+
+    .faq-item.is-open .faq-q__icon {
+      transform: rotate(45deg);
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .faq-item.is-open .faq-a {
+      max-height: 300px;
+    }
+
+    /* ===== Application form section (dark background) ===== */
+    .apply {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .apply h2 {
+      color: var(--paper);
+    }
+
+    .apply .eyebrow {
+      color: rgba(251, 251, 247, .6);
+    }
+
+    .apply .section__head p {
+      color: rgba(251, 251, 247, .72);
+    }
+
+    .form {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 2px;
+      padding: clamp(1.4rem, 3.5vw, 2.5rem);
+      box-shadow: 12px 12px 0 rgba(0, 0, 0, .25);
+    }
+
+    /* ===== Form field styles ===== */
+    .field {
+      margin-bottom: 1.5rem;
+    }
+
+    .field>label,
+    .field__legend {
+      display: block;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: .95rem;
+      margin-bottom: .5rem;
+    }
+
+    .field__hint {
+      font-family: var(--body);
+      font-weight: 400;
+      font-size: .86rem;
+      color: var(--slate);
+      display: block;
+      margin-top: .1rem;
+    }
+
+    .req {
+      color: var(--marker);
+    }
+
+    .row {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width:640px) {
+      .row--2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    input[type=text],
+    input[type=tel],
+    input[type=email],
+    textarea {
+      width: 100%;
+      font-family: var(--body);
+      font-size: 1rem;
+      color: var(--ink);
+      padding: .75rem .85rem;
+      min-height: 48px;
+      background: var(--white);
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #9AA7B4;
+    }
+
+    fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ===== Grade selector (radio button pills) ===== */
+    .grades {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+    }
+
+    .grades input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .grades label {
+      font-family: var(--mono);
+      font-weight: 500;
+      font-size: 1rem;
+      padding: .7rem 1.2rem;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      background: var(--white);
+      cursor: pointer;
+      transition: background-color .12s ease, color .12s ease;
+    }
+
+    .grades input:checked+label {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .grades input:focus-visible+label {
+      outline: 3px solid var(--marker);
+      outline-offset: 3px;
+    }
+
+    /* ===== Subject selector (checkbox cards with animated tick) ===== */
+    .subjects {
+      display: grid;
+      gap: .7rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width:640px) {
+      .subjects {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .subject {
+      position: relative;
+    }
+
+    .subject input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .subject label {
+      display: flex;
+      align-items: flex-start;
+      gap: .8rem;
+      padding: .85rem .95rem;
+      min-height: 48px;
+      background: var(--white);
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: border-color .12s ease, box-shadow .12s ease;
+    }
+
+    .subject input:checked+label {
+      border-color: var(--marker);
+      box-shadow: 3px 3px 0 rgba(208, 52, 44, .18);
+    }
+
+    .subject input:focus-visible+label {
+      outline: 3px solid var(--marker);
+      outline-offset: 3px;
+    }
+
+    .subject .box {
+      flex: none;
+      width: 24px;
+      height: 24px;
+      margin-top: 1px;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      background: var(--paper);
+      display: grid;
+      place-items: center;
+    }
+
+    .subject input:checked+label .box {
+      border-color: var(--marker);
+    }
+
+    .subject .box svg {
+      width: 18px;
+      height: 18px;
+      overflow: visible;
+    }
+
+    .subject .box path {
+      fill: none;
+      stroke: var(--marker);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 30;
+      stroke-dashoffset: 30;
+      transition: stroke-dashoffset .28s ease;
+    }
+
+    .subject input:checked+label .box path {
+      stroke-dashoffset: 0;
+    }
+
+    .subject .name {
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .subject .desc {
+      display: block;
+      font-size: .83rem;
+      color: var(--slate);
+      font-weight: 400;
+      margin-top: .15rem;
+    }
+
+    /* ===== Form validation error messages ===== */
+    .error {
+      font-family: var(--mono);
+      font-size: .85rem;
+      color: var(--marker);
+      margin: .6rem 0 0;
+      display: none;
+    }
+
+    .error.is-on {
+      display: block;
+    }
+
+    .form__submit {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-top: .5rem;
+    }
+
+    .form__submit .btn {
+      font-size: 1.05rem;
+      padding: 1rem 1.9rem;
+    }
+
+    .form__privacy {
+      font-size: .85rem;
+      color: var(--slate);
+      margin: 0;
+      max-width: 34ch;
+    }
+
+    /* ===== Post-submission confirmation panel ===== */
+    .sent {
+      display: none;
+    }
+
+    .sent.is-on {
+      display: block;
+    }
+
+    .sent h3 {
+      font-size: 1.6rem;
+      margin-bottom: .6rem;
+    }
+
+    .sent__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .85rem;
+      margin-top: 1.4rem;
+    }
+
+    .sent pre {
+      font-family: var(--mono);
+      font-size: .86rem;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 1rem;
+      margin: 1.2rem 0 0;
+      max-height: 240px;
+      overflow: auto;
+    }
+
+    /* ===== Footer ===== */
+    .foot {
+      border-top: 1px solid var(--line);
+      padding-block: 2.5rem;
+      font-size: .94rem;
+      color: var(--slate);
+    }
+
+    .foot__in {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      align-items: baseline;
+    }
+
+    .foot a {
+      font-family: var(--mono);
+      font-size: .92rem;
+    }
+
+    .foot__spacer {
+      flex: 1;
+    }
+
+    /* ===== Accessibility: screen-reader-only utility ===== */
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    /* ===== Reduced motion preference ===== */
+    @media (prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .001ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: .001ms !important;
+      }
+
+      .solution li,
+      .solution__answer {
+        opacity: 1;
+        transform: none;
+      }
+
+      .solution__answer path {
+        stroke-dashoffset: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sticky navigation bar with brand name, WhatsApp link, and CTA -->
+  <header class="masthead">
+    <div class="wrap masthead__in">
+      <a class="brand" href="#top">
+        Nuclear-Zone
+        <small>Maths · Physics · Chemistry</small>
+      </a>
+      <span class="masthead__spacer"></span>
+
+      <!-- WhatsApp contact link -->
+      <a class="masthead__wa" id="waLink" href="https://wa.me/27821234567">WhatsApp</a>
+
+      <a class="btn btn--marker" href="#apply">Apply now</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero section: headline, subtext, call-to-action buttons, and worked example -->
+    <section class="section hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="eyebrow">Online · Grades 9-12 · South Africa</p>
+
+          <h1>Maths and Science, taught until it <em>makes sense</em>.</h1>
+
+          <p class="lead">
+            One-on-one online lessons in Mathematics, Physics and Chemistry for Grades 9 to 12.
+            Small classes, plain explanations, and worked solutions you keep.
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn btn--marker" href="#apply">Apply for lessons</a>
+            <a class="btn btn--ghost" href="#subjects">See what I teach</a>
+          </div>
+
+          <p class="hero__note">First 30 minutes free · Lessons on Google Meet or WhatsApp video</p>
+        </div>
+
+        <!-- Worked-solution example card with step-by-step animation -->
+        <div class="solution">
+          <div class="solution__tab">
+            <span>Grade 12 · Mechanics</span>
+            <span>Paper 1</span>
+          </div>
+
+          <p class="solution__q">A 2 kg block slides down a frictionless 30° incline. Find its acceleration.</p>
+
+          <ol>
+            <li>Draw the free-body diagram: weight, normal force.</li>
+            <li>Take axes along and perpendicular to the slope.</li>
+            <li>Along the slope: F<sub>net</sub> = mg sin θ</li>
+            <li>ma = mg sin θ &nbsp;→&nbsp; a = g sin θ</li>
+            <li>a = 9,8 × sin 30° = 9,8 × 0,5</li>
+          </ol>
+
+          <div class="solution__answer">
+            <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+              <path d="M3 12.5 L8.5 18 L19 4" fill="none" stroke="currentColor" stroke-width="2.8"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>a = 4,9 m·s⁻² down the slope</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key credentials and stats strip -->
+    <section class="facts">
+      <ul>
+        <li>
+          <b>20+ years</b>
+          <span>teaching Maths and Science in South African classrooms</span>
+        </li>
+        <li>
+          <b>PhD candidate</b>
+          <span>in nuclear physics, University of South Africa</span>
+        </li>
+        <li>
+          <b>Grades 9-12</b>
+          <span>CAPS curriculum, including past papers and exam preparation</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- About Me / Meet the Tutor section (text bio, no photo) -->
+    <section class="section about" id="about">
+      <div class="wrap">
+        <div class="about__inner">
+          <div class="about__text">
+            <p class="eyebrow">Meet the tutor</p>
+            <h2>Passionate about making Maths and Science click.</h2>
+            <p>
+              With over 20 years of classroom experience and a background in nuclear physics research,
+              I bring both deep subject knowledge and a practical understanding of where learners
+              typically get stuck. I've taught in South African schools across multiple provinces and
+              worked with students of every ability level.
+            </p>
+            <p>
+              My teaching philosophy is simple: if it doesn't make sense yet, we haven't found the
+              right way to explain it. Every student learns differently, and I take the time to find
+              worked examples and explanations that click for each individual.
+            </p>
+            <p>
+              Currently a PhD candidate at the University of South Africa, I stay up to date with
+              the latest in physics and education. Whether you need help catching up, keeping pace,
+              or preparing for your final matric exams, I'm here to help you succeed.
+            </p>
+
+            <div class="about__highlights">
+              <span class="about__tag">BSc Physics</span>
+              <span class="about__tag">PhD Candidate</span>
+              <span class="about__tag">20+ Years Teaching</span>
+              <span class="about__tag">CAPS Specialist</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subjects taught: Maths, Physics, Chemistry -->
+    <section class="section" id="subjects">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">What I teach</p>
+          <h2>Three subjects, four grades, one curriculum.</h2>
+          <p>
+            Everything follows the CAPS curriculum and the past papers your school actually sets.
+            Grade 9 Natural Sciences and Mathematics are covered too.
+          </p>
+        </div>
+
+        <div class="cards cards--3">
+          <article class="card">
+            <span class="card__code">Grades 9-12</span>
+            <h3>Mathematics</h3>
+            <ul>
+              <li>Algebra and equations</li>
+              <li>Functions and graphs</li>
+              <li>Trigonometry</li>
+              <li>Analytical geometry</li>
+              <li>Differential calculus</li>
+              <li>Probability and statistics</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card__code">Grades 10-12</span>
+            <h3>Physical Sciences - Physics</h3>
+            <ul>
+              <li>Mechanics and Newton's laws</li>
+              <li>Waves, sound and light</li>
+              <li>Electrostatics and electric circuits</li>
+              <li>Electromagnetism</li>
+              <li>Momentum and impulse</li>
+              <li>Work, energy and power</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card__code">Grades 10-12</span>
+            <h3>Physical Sciences - Chemistry</h3>
+            <ul>
+              <li>Matter and materials</li>
+              <li>Chemical bonding</li>
+              <li>Stoichiometry</li>
+              <li>Rates and equilibrium</li>
+              <li>Acids and bases</li>
+              <li>Organic chemistry</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step-by-step process: how lessons work -->
+    <section class="section section--tight" id="how">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">How lessons work</p>
+          <h2>From application to first lesson.</h2>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <h3>Send your application</h3>
+            <p>Name, grade and the subjects you need. It takes a minute, and I reply on WhatsApp, usually the same day.
+            </p>
+          </article>
+          <article class="step">
+            <h3>Free 30-minute intro</h3>
+            <p>We work through one problem together so I can see where the gaps are. You pay nothing for this lesson.
+            </p>
+          </article>
+          <article class="step">
+            <h3>Weekly online lessons</h3>
+            <p>Same slot every week on Google Meet or WhatsApp video. I send the worked solutions afterwards so you can
+              revise from them.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing cards -->
+    <section class="section section--tight" id="rates">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Rates</p>
+          <h2>Affordable, and you know the price up front.</h2>
+        </div>
+
+        <div class="cards cards--3">
+          <article class="card rate">
+            <span class="rate__price">R150</span>
+            <span class="rate__unit">per hour, one-on-one</span>
+            <ul>
+              <li>One learner, one subject</li>
+              <li>Book lessons as you need them</li>
+            </ul>
+          </article>
+
+          <article class="card rate rate--flag">
+            <span class="rate__flag">Most popular</span>
+            <span class="rate__price">R520</span>
+            <span class="rate__unit">per month, one-on-one</span>
+            <ul>
+              <li>Four one-hour lessons</li>
+              <li>Worked solutions after each lesson</li>
+              <li>WhatsApp support between lessons</li>
+            </ul>
+          </article>
+
+          <article class="card rate">
+            <span class="rate__price">R100</span>
+            <span class="rate__unit">per hour each, small group</span>
+            <ul>
+              <li>Two to four learners</li>
+              <li>Same grade and subject</li>
+              <li>Bring your own friends</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="rates__note">
+          Exam-time crash courses and past-paper marathons on request.
+          If money is tight, say so in the form, we'll work something out.
+        </p>
+      </div>
+    </section>
+
+    <!-- Student gallery: photos from lessons and classes -->
+    <section class="section" id="gallery">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">In the classroom</p>
+          <h2>Students I've worked with.</h2>
+          <p>Real moments from lessons and tutoring sessions over the years.</p>
+        </div>
+
+        <div class="gallery__grid" id="galleryGrid">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.35.jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.36 (1).jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.36.jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.37 (1).jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.37 (2).jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.37.jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.38 (1).jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.38 (2).jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.38.jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.39 (1).jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.39.jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.40.jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.41 (1).jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.41.jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.42 (1).jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.42 (2).jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.42.jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.43 (1).jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.43 (2).jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.43.jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.44 (1).jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.44.jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.46.jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.48.jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.50.jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.51 (1).jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.51.jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.52.jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.54.jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.55.jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.56.jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.57 (1).jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.57.jpeg"
+            alt="Student tutoring session" loading="lazy">
+          <img class="gallery__img" src="images/WhatsApp Image 2026-07-29 at 22.46.58.jpeg"
+            alt="Student tutoring session" loading="lazy">
+        </div>
+
+        <div class="gallery__show-more">
+          <button class="btn btn--ghost" id="galleryToggle" style="display:none;">Show all photos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox overlay for full-size image viewing -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox__close" aria-label="Close image">&times;</button>
+      <img src="" alt="Full-size photo">
+    </div>
+
+    <!-- Student reviews: display + submission form (stored in localStorage) -->
+    <section class="section" id="reviews">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Student reviews</p>
+          <h2>What students and parents say.</h2>
+          <p>Real reviews from learners who've taken lessons with me.</p>
+        </div>
+
+        <!-- Reviews are rendered here by JavaScript -->
+        <div class="reviews__list" id="reviewsList"></div>
+
+        <!-- Review submission form -->
+        <div class="review-form" id="reviewFormWrap">
+          <h3>Leave a review</h3>
+          <form id="reviewForm">
+            <div class="row row--2">
+              <div class="field">
+                <label for="reviewName">Your name <span class="req">*</span></label>
+                <input type="text" id="reviewName" name="reviewName" placeholder="e.g. Thabo M." required>
+              </div>
+              <div class="field">
+                <label for="reviewGrade">Grade <span class="req">*</span></label>
+                <input type="text" id="reviewGrade" name="reviewGrade" placeholder="e.g. Grade 11" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Rating <span class="req">*</span></label>
+              <div class="star-input" id="starInput">
+                <span data-star="1" class="star-btn">★</span>
+                <span data-star="2" class="star-btn">★</span>
+                <span data-star="3" class="star-btn">★</span>
+                <span data-star="4" class="star-btn">★</span>
+                <span data-star="5" class="star-btn">★</span>
+              </div>
+              <input type="hidden" id="reviewRating" name="reviewRating" value="0">
+            </div>
+
+            <div class="field">
+              <label for="reviewText">Your review <span class="req">*</span></label>
+              <textarea id="reviewText" name="reviewText"
+                placeholder="e.g. He explained calculus in a way that finally made sense to me." required></textarea>
+            </div>
+
+            <p class="error" role="alert" id="reviewError">Please fill in all fields and select a star rating.</p>
+
+            <div class="form__submit">
+              <button type="submit" class="btn btn--marker">Submit review</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ accordion: common questions and answers -->
+    <section class="section section--tight" id="faq">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Frequently asked questions</p>
+          <h2>Questions parents and learners ask.</h2>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              What do I need for an online lesson?
+              <span class="faq-q__icon">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a__inner">
+                A phone, tablet, or laptop with a stable internet connection. Lessons happen on Google Meet or WhatsApp
+                video call, no special software needed. Have a pen and paper ready to work through problems.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              How long is each lesson?
+              <span class="faq-q__icon">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a__inner">
+                Each lesson is one hour. We spend the full time working through problems and concepts, no time wasted
+                on admin or setup.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              Can I cancel or reschedule a lesson?
+              <span class="faq-q__icon">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a__inner">
+                Yes. Just let me know at least 24 hours before the lesson and we'll find another slot. Last-minute
+                cancellations happen, life is unpredictable, but if it becomes a pattern, we'll chat about it.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              Do you help with homework and assignments?
+              <span class="faq-q__icon">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a__inner">
+                Absolutely. Bring your homework, assignments, or past papers to the lesson and we'll work through them
+                together. I also send worked solutions after each session so you can revise.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              Is the first lesson really free?
+              <span class="faq-q__icon">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a__inner">
+                Yes, completely free. The first 30 minutes are an intro session where we work through a problem together
+                so I can understand where you are and what you need. No strings attached.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              How do I pay?
+              <span class="faq-q__icon">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a__inner">
+                Payment is via EFT (bank transfer) at the start of each month for monthly packages, or before each
+                lesson for once-off bookings. I'll share banking details after your free intro lesson.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              Can I get help between lessons?
+              <span class="faq-q__icon">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a__inner">
+                Monthly package students get WhatsApp support between lessons. Send me a photo of a question and I'll
+                reply with a voice note or worked solution, usually the same day.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Application form section (dark background) -->
+    <section class="section apply" id="apply">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Apply</p>
+          <h2>Apply for lessons</h2>
+          <p>Fill this in and I'll reply on WhatsApp, usually the same day. Nothing is charged until after your free
+            intro lesson.</p>
+        </div>
+
+        <div class="form">
+          <!-- Form with optional API endpoint for email delivery; defaults to WhatsApp -->
+          <form id="applyForm" data-endpoint="" novalidate>
+
+            <!-- Name fields -->
+            <div class="row row--2">
+              <div class="field">
+                <label for="firstName">First name <span class="req">*</span></label>
+                <input type="text" id="firstName" name="firstName" autocomplete="given-name" required>
+              </div>
+              <div class="field">
+                <label for="surname">Surname <span class="req">*</span></label>
+                <input type="text" id="surname" name="surname" autocomplete="family-name" required>
+              </div>
+            </div>
+
+            <!-- Grade selection (radio buttons) -->
+            <div class="field">
+              <fieldset>
+                <legend class="field__legend">Grade <span class="req">*</span></legend>
+                <div class="grades">
+                  <span><input type="radio" name="grade" id="grade9" value="Grade 9"><label for="grade9">Grade
+                      9</label></span>
+                  <span><input type="radio" name="grade" id="grade10" value="Grade 10"><label for="grade10">Grade
+                      10</label></span>
+                  <span><input type="radio" name="grade" id="grade11" value="Grade 11"><label for="grade11">Grade
+                      11</label></span>
+                  <span><input type="radio" name="grade" id="grade12" value="Grade 12"><label for="grade12">Grade
+                      12</label></span>
+                </div>
+              </fieldset>
+              <p class="error" role="alert" id="gradeError">Choose your grade.</p>
+            </div>
+
+            <!-- Subject selection (checkboxes with animated tick marks) -->
+            <div class="field">
+              <fieldset>
+                <legend class="field__legend">
+                  Subjects you need <span class="req">*</span>
+                  <span class="field__hint">Tick every one you want help with.</span>
+                </legend>
+
+                <div class="subjects">
+
+                  <div class="subject">
+                    <input type="checkbox" name="subjects" id="s-maths" value="Mathematics">
+                    <label for="s-maths">
+                      <span class="box" aria-hidden="true"><svg viewBox="0 0 18 18">
+                          <path d="M2.5 9.5 L7 14 L15.5 3.5" />
+                        </svg></span>
+                      <span class="name">Mathematics<span class="desc">Algebra, functions, trig, calculus</span></span>
+                    </label>
+                  </div>
+
+                  <div class="subject">
+                    <input type="checkbox" name="subjects" id="s-physics" value="Physics">
+                    <label for="s-physics">
+                      <span class="box" aria-hidden="true"><svg viewBox="0 0 18 18">
+                          <path d="M2.5 9.5 L7 14 L15.5 3.5" />
+                        </svg></span>
+                      <span class="name">Physics<span class="desc">Physical Sciences Paper 1</span></span>
+                    </label>
+                  </div>
+
+                  <div class="subject">
+                    <input type="checkbox" name="subjects" id="s-chemistry" value="Chemistry">
+                    <label for="s-chemistry">
+                      <span class="box" aria-hidden="true"><svg viewBox="0 0 18 18">
+                          <path d="M2.5 9.5 L7 14 L15.5 3.5" />
+                        </svg></span>
+                      <span class="name">Chemistry<span class="desc">Physical Sciences Paper 2</span></span>
+                    </label>
+                  </div>
+
+                  <div class="subject">
+                    <input type="checkbox" name="subjects" id="s-natsci" value="Natural Sciences">
+                    <label for="s-natsci">
+                      <span class="box" aria-hidden="true"><svg viewBox="0 0 18 18">
+                          <path d="M2.5 9.5 L7 14 L15.5 3.5" />
+                        </svg></span>
+                      <span class="name">Natural Sciences<span class="desc">Grade 9 only</span></span>
+                    </label>
+                  </div>
+
+                  <div class="subject">
+                    <input type="checkbox" name="subjects" id="s-mathlit" value="Mathematical Literacy">
+                    <label for="s-mathlit">
+                      <span class="box" aria-hidden="true"><svg viewBox="0 0 18 18">
+                          <path d="M2.5 9.5 L7 14 L15.5 3.5" />
+                        </svg></span>
+                      <span class="name">Mathematical Literacy<span class="desc">Grades 10-12</span></span>
+                    </label>
+                  </div>
+
+                  <div class="subject">
+                    <input type="checkbox" name="subjects" id="s-exam" value="Exam and past-paper prep">
+                    <label for="s-exam">
+                      <span class="box" aria-hidden="true"><svg viewBox="0 0 18 18">
+                          <path d="M2.5 9.5 L7 14 L15.5 3.5" />
+                        </svg></span>
+                      <span class="name">Exam and past-paper prep<span class="desc">Any of the above</span></span>
+                    </label>
+                  </div>
+
+                </div>
+              </fieldset>
+              <p class="error" role="alert" id="subjectError">Tick at least one subject so I know what to prepare.</p>
+            </div>
+
+            <!-- Contact details -->
+            <div class="row row--2">
+              <div class="field">
+                <label for="phone">WhatsApp number <span class="req">*</span>
+                  <span class="field__hint">Yours or your parent's - this is how I reply.</span>
+                </label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="082 123 4567" required>
+              </div>
+              <div class="field">
+                <label for="email">Email
+                  <span class="field__hint">Optional.</span>
+                </label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="school">School <span class="field__hint">Optional.</span></label>
+              <input type="text" id="school" name="school">
+            </div>
+
+            <div class="field">
+              <label for="notes">Anything I should know? <span class="field__hint">Optional.</span></label>
+              <textarea id="notes" name="notes"
+                placeholder="e.g. I'm struggling with trigonometry and my exams start in three weeks."></textarea>
+            </div>
+
+            <!-- Honeypot field for spam prevention -->
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="website">Leave this empty</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <p class="error" role="alert" id="formError">Fill in the fields marked with a red star.</p>
+
+            <div class="form__submit">
+              <button type="submit" class="btn btn--marker" id="submitBtn">Send my application</button>
+              <p class="form__privacy">Your details go straight to me. I don't share them with anyone.</p>
+            </div>
+          </form>
+
+          <!-- Post-submission confirmation panel -->
+          <div class="sent" id="sentPanel" role="status" aria-live="polite">
+            <h3 id="sentHeading">Application ready.</h3>
+            <p id="sentBody"></p>
+            <div class="sent__actions" id="sentActions"></div>
+            <pre id="sentSummary"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with site name, WhatsApp, and email links -->
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <span>Nuclear-Zone online tutoring, Grades 9 to 12</span>
+      <span class="foot__spacer"></span>
+      <!-- WhatsApp footer link (synced automatically from header) -->
+      <a id="waFoot" href="https://wa.me/27821234567">WhatsApp</a>
+
+      <!-- Email contact link -->
+      <a id="emailLink" href="mailto:you@example.com">you@example.com</a>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== Application form handler ===== */
+    (function () {
+      var form = document.getElementById('applyForm');
+      var waHref = (document.getElementById('waLink') || {}).href || '';
+      var emailAddr = ((document.getElementById('emailLink') || {}).href || '').replace('mailto:', '');
+      var waNumber = waHref.replace(/\D/g, '');
+
+      // Sync footer links with header values
+      var waFoot = el('waFoot'); if (waFoot && waHref) { waFoot.href = waHref; }
+      var mail = el('emailLink'); if (mail && emailAddr) { mail.textContent = emailAddr; }
+
+      function el(id) { return document.getElementById(id); }
+      function toggleError(id, on) { el(id).classList.toggle('is-on', on); }
+
+      function read() {
+        var d = new FormData(form);
+        var subjects = d.getAll('subjects');
+        return {
+          firstName: (d.get('firstName') || '').trim(),
+          surname: (d.get('surname') || '').trim(),
+          grade: d.get('grade') || '',
+          subjects: subjects,
+          phone: (d.get('phone') || '').trim(),
+          email: (d.get('email') || '').trim(),
+          school: (d.get('school') || '').trim(),
+          notes: (d.get('notes') || '').trim(),
+          website: (d.get('website') || '').trim()
+        };
+      }
+
+      function summarise(a) {
+        var lines = [
+          'New tutoring application',
+          '',
+          'Name: ' + a.firstName + ' ' + a.surname,
+          'Grade: ' + a.grade,
+          'Subjects: ' + a.subjects.join(', '),
+          'WhatsApp: ' + a.phone
+        ];
+        if (a.email) lines.push('Email: ' + a.email);
+        if (a.school) lines.push('School: ' + a.school);
+        if (a.notes) lines.push('', 'Notes: ' + a.notes);
+        return lines.join('\n');
+      }
+
+      function show(a, summary, wasEmailed) {
+        form.style.display = 'none';
+        var panel = el('sentPanel');
+        panel.classList.add('is-on');
+
+        if (wasEmailed) {
+          el('sentHeading').textContent = 'Application sent.';
+          el('sentBody').textContent =
+            'Thanks ' + a.firstName + " — I've got it, and I'll reply on WhatsApp, usually the same day. " +
+            'You can message me straight away if you prefer.';
+        } else {
+          el('sentHeading').textContent = 'One last tap, ' + a.firstName + '.';
+          el('sentBody').textContent =
+            "Your application is ready. Send it to me on WhatsApp and I'll reply, usually the same day.";
+        }
+
+        var subject = 'Tutoring application — ' + a.firstName + ' ' + a.surname + ', ' + a.grade;
+        el('sentActions').innerHTML =
+          '<a class="btn btn--marker" target="_blank" rel="noopener" href="https://wa.me/' + waNumber +
+          '?text=' + encodeURIComponent(summary) + '">Send on WhatsApp</a>' +
+          '<a class="btn btn--ghost" href="mailto:' + emailAddr +
+          '?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(summary) + '">Send by email</a>';
+
+        el('sentSummary').textContent = summary;
+        panel.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var a = read();
+        if (a.website) { return; }
+
+        var missing = !a.firstName || !a.surname || !a.phone;
+        toggleError('formError', missing);
+        toggleError('gradeError', !a.grade);
+        toggleError('subjectError', a.subjects.length === 0);
+
+        if (missing || !a.grade || a.subjects.length === 0) {
+          var firstError = form.querySelector('.error.is-on');
+          if (firstError) { firstError.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+          return;
+        }
+
+        var summary = summarise(a);
+        var endpoint = form.getAttribute('data-endpoint');
+        var button = el('submitBtn');
+
+        if (!endpoint) { show(a, summary, false); return; }
+
+        button.textContent = 'Sending…';
+        button.disabled = true;
+
+        var payload = {
+          firstName: a.firstName, surname: a.surname, grade: a.grade,
+          subjects: a.subjects.join(', '), phone: a.phone, email: a.email,
+          school: a.school, notes: a.notes, summary: summary
+        };
+
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function () {
+          show(a, summary, true);
+        }).catch(function () {
+          show(a, summary, false);
+        }).then(function () {
+          button.textContent = 'Send my application';
+          button.disabled = false;
+        });
+      });
+    })();
+
+    /* ===== FAQ accordion ===== */
+    (function () {
+      var items = document.querySelectorAll('.faq-item');
+      items.forEach(function (item) {
+        var btn = item.querySelector('.faq-q');
+        btn.addEventListener('click', function () {
+          var isOpen = item.classList.contains('is-open');
+          // Close all other items
+          items.forEach(function (other) { other.classList.remove('is-open'); });
+          // Toggle the clicked item
+          if (!isOpen) { item.classList.add('is-open'); }
+        });
+      });
+    })();
+
+    /* ===== Image gallery lightbox ===== */
+    (function () {
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = lightbox.querySelector('img');
+      var images = document.querySelectorAll('.gallery__img');
+
+      images.forEach(function (img) {
+        img.addEventListener('click', function () {
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          lightbox.classList.add('is-on');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      lightbox.addEventListener('click', function (e) {
+        if (e.target !== lightboxImg) {
+          lightbox.classList.remove('is-on');
+          document.body.style.overflow = '';
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('is-on')) {
+          lightbox.classList.remove('is-on');
+          document.body.style.overflow = '';
+        }
+      });
+    })();
+
+    /* ===== Student reviews (localStorage-based) ===== */
+    (function () {
+      var STORAGE_KEY = 'nuclearzone_reviews';
+      var listEl = document.getElementById('reviewsList');
+      var formEl = document.getElementById('reviewForm');
+      var ratingInput = document.getElementById('reviewRating');
+      var starContainer = document.getElementById('starInput');
+      var starBtns = starContainer.querySelectorAll('.star-btn');
+      var currentRating = 0;
+
+      // Star rating interaction
+      starBtns.forEach(function (btn) {
+        btn.style.cursor = 'pointer';
+        btn.style.fontSize = '1.6rem';
+        btn.style.color = 'var(--line)';
+        btn.style.transition = 'color .15s ease';
+        btn.style.userSelect = 'none';
+
+        btn.addEventListener('click', function () {
+          currentRating = parseInt(btn.getAttribute('data-star'));
+          ratingInput.value = currentRating;
+          updateStars();
+        });
+
+        btn.addEventListener('mouseenter', function () {
+          var val = parseInt(btn.getAttribute('data-star'));
+          starBtns.forEach(function (s) {
+            s.style.color = parseInt(s.getAttribute('data-star')) <= val ? 'var(--highlight)' : 'var(--line)';
+          });
+        });
+      });
+
+      starContainer.addEventListener('mouseleave', function () {
+        updateStars();
+      });
+
+      function updateStars() {
+        starBtns.forEach(function (s) {
+          s.style.color = parseInt(s.getAttribute('data-star')) <= currentRating ? 'var(--highlight)' : 'var(--line)';
+        });
+      }
+
+      // Load reviews from localStorage
+      function loadReviews() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      // Save reviews to localStorage
+      function saveReviews(reviews) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
+      }
+
+      // Render all reviews to the page
+      function renderReviews() {
+        var reviews = loadReviews();
+        if (reviews.length === 0) {
+          listEl.innerHTML = '<div class="reviews__empty">No reviews yet. Be the first to leave one!</div>';
+          return;
+        }
+
+        listEl.innerHTML = reviews.map(function (r) {
+          var stars = '';
+          for (var i = 0; i < 5; i++) {
+            stars += i < r.rating ? '★' : '☆';
+          }
+          // Escape HTML to prevent XSS
+          var name = escapeHTML(r.name);
+          var grade = escapeHTML(r.grade);
+          var text = escapeHTML(r.text);
+          return '<div class="review-card">' +
+            '<div class="review-card__stars">' + stars + '</div>' +
+            '<p class="review-card__text">"' + text + '"</p>' +
+            '<p class="review-card__author">' + name + ' · ' + grade + '</p>' +
+            '</div>';
+        }).join('');
+      }
+
+      function escapeHTML(str) {
+        var div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      // Handle review form submission
+      formEl.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('reviewName').value.trim();
+        var grade = document.getElementById('reviewGrade').value.trim();
+        var text = document.getElementById('reviewText').value.trim();
+        var rating = parseInt(ratingInput.value);
+
+        var errorEl = document.getElementById('reviewError');
+
+        if (!name || !grade || !text || !rating || rating < 1) {
+          errorEl.classList.add('is-on');
+          return;
+        }
+
+        errorEl.classList.remove('is-on');
+
+        var reviews = loadReviews();
+        reviews.unshift({
+          name: name,
+          grade: grade,
+          rating: rating,
+          text: text,
+          date: new Date().toISOString()
+        });
+        saveReviews(reviews);
+        renderReviews();
+
+        // Reset form
+        formEl.reset();
+        currentRating = 0;
+        ratingInput.value = 0;
+        updateStars();
+
+        // Scroll to show the new review
+        listEl.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      });
+
+      // Initial render
+      renderReviews();
+    })();
+  </script>
+</body>
+
+</html>
